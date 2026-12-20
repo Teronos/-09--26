@@ -132,11 +132,7 @@ namespace problem {
     // Задача 8
     class Laptop {
     public:
-        std::string brand;
-        std::string model;
-        double price;
-
-        Laptop(std::string brand_, std::string model_, double price_) {
+        Laptop(const std::string& brand_, const std::string& model_, double price_) {
             brand = brand_;
             model = model_;
             price = price_;
@@ -148,6 +144,9 @@ namespace problem {
         }
 
     private:
+        std::string brand;
+        std::string model;
+        double price{0};
         std::string name_;
     };
 
@@ -164,15 +163,11 @@ namespace problem {
 
     class Promise {
     public:
-        long long id;
-        double salary;
-        bool paid;
+        long long id{0};
+        double salary{0};
+        bool paid{false};
 
-        Promise() {
-            id = 0;
-            salary = 0;
-            paid = false;
-        }
+        Promise() = default;
 
         Promise(long long id_, double salary_) {
             id = id_;
@@ -192,7 +187,7 @@ namespace problem {
             id = 0;
         }
 
-        Employee(std::string first, std::string second, long long id_, double salary) {
+        Employee(const std::string& first, const std::string& second, long long id_, double salary) {
             first_name = first;
             second_name = second;
             id = id_;
@@ -208,7 +203,7 @@ namespace problem {
     public:
         Director() {}
 
-        Director(std::string first, std::string second, long long id_, double salary)
+        Director(const std::string& first, const std::string& second, long long id_, double salary)
             : Employee(first, second, id_, salary) {
         }
     };
@@ -220,11 +215,11 @@ namespace problem {
             employee_count = 0;
         }
 
-        void create_director(std::string first, std::string second, long long id, double salary) {
+        void create_director(const std::string& first, const std::string& second, long long id, double salary) {
             director_ = Director(first, second, id, salary);
         }
 
-        void create_employee(std::string first, std::string second, long long id, double salary) {
+        void create_employee(const std::string& first, const std::string& second, long long id, double salary) {
             if (employee_count < MAX_EMPLOYEES) {
                 employees[employee_count] = Employee(first, second, id, salary);
                 employee_count++;
